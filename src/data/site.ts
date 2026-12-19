@@ -112,6 +112,15 @@ export const processSteps = [
   },
 ];
 
+// Art. 50 KI-VO: Kennzeichnung je Bild.
+// 'bearbeitet': reales Teil aus den SKT-Prospekten, Foto mit KI bearbeitet (Hintergrund, Licht, teils Farbe).
+// 'generiert': Abbildung vollständig mit KI erzeugt, kein Vorbild im Prospekt.
+export type AiImageKind = 'bearbeitet' | 'generiert';
+export const aiBadgeLabel: Record<AiImageKind, string> = {
+  bearbeitet: 'KI-bearbeitet',
+  generiert: 'KI-generiert',
+};
+
 export interface ProductGroup {
   id: string;
   title: string;
@@ -122,8 +131,8 @@ export interface ProductGroup {
   demands: string[];
   examples: string[];
   examplesLabel: string;
-  cardImage: { src: string; width: number; height: number };
-  images: { src: string; alt: string; width: number; height: number }[];
+  cardImage: { src: string; width: number; height: number; ai: AiImageKind };
+  images: { src: string; alt: string; width: number; height: number; ai: AiImageKind }[];
   pdf: { href: string; label: string };
   note?: string;
 }
@@ -150,10 +159,10 @@ export const productGroups: ProductGroup[] = [
     ],
     examplesLabel: 'Produkte',
     examples: ['Einmalspritzen', 'Adaption', 'Schutzkappen', 'Verbindungselemente', 'Kleinstteile'],
-    cardImage: { src: '/images/produkt-medizin-2.webp', width: 1200, height: 900 },
+    cardImage: { src: '/images/produkt-medizin-2.webp', width: 1200, height: 900, ai: 'bearbeitet' },
     images: [
-      { src: '/images/produkt-medizin-1.webp', alt: 'Transparente medizinische Kunststoffspitzen mit rotem Musterteil', width: 1086, height: 1448 },
-      { src: '/images/produkt-medizin-2.webp', alt: 'Transparente medizinische Kunststoffteile mit Kanüle', width: 1200, height: 900 },
+      { src: '/images/produkt-medizin-1.webp', alt: 'Transparente Pipettenspitzen mit einer roten Spitze, KI-generierte Abbildung', width: 1086, height: 1448, ai: 'generiert' },
+      { src: '/images/produkt-medizin-2.webp', alt: 'Transparente medizinische Kunststoffteile mit Kanüle', width: 1200, height: 900, ai: 'bearbeitet' },
     ],
     pdf: { href: '/downloads/skt-flyer-medizin.pdf', label: 'Prospekt Medizin' },
   },
@@ -178,10 +187,10 @@ export const productGroups: ProductGroup[] = [
     ],
     examplesLabel: 'Produktbeispiele',
     examples: ['Dreiwegehahn', 'Funkschlüssel', 'Air-Condition-Einstellrad'],
-    cardImage: { src: '/images/produkt-mehrkomponenten-1.webp', width: 1200, height: 800 },
+    cardImage: { src: '/images/produkt-mehrkomponenten-1.webp', width: 1200, height: 800, ai: 'bearbeitet' },
     images: [
-      { src: '/images/produkt-mehrkomponenten-1.webp', alt: 'Weißes Mehrkomponenten-Kunststoffteil mit blauem Einsatz', width: 1200, height: 800 },
-      { src: '/images/produkt-mehrkomponenten-2.webp', alt: 'Blau-weißes Mehrkomponenten-Kunststoffteil im Größenvergleich mit einem Streichholz', width: 1200, height: 800 },
+      { src: '/images/produkt-mehrkomponenten-1.webp', alt: 'Weißes Mehrkomponenten-Kunststoffteil mit blauem Einsatz', width: 1200, height: 800, ai: 'bearbeitet' },
+      { src: '/images/produkt-mehrkomponenten-2.webp', alt: 'Blau-weißes Mehrkomponenten-Kunststoffteil im Größenvergleich mit einem Streichholz', width: 1200, height: 800, ai: 'bearbeitet' },
     ],
     pdf: { href: '/downloads/skt-flyer-mehrkomponenten.pdf', label: 'Prospekt Mehr-Komponenten-Formen' },
   },
@@ -205,10 +214,10 @@ export const productGroups: ProductGroup[] = [
     ],
     examplesLabel: 'Anwendung',
     examples: ['Verschlusstechnik'],
-    cardImage: { src: '/images/produkt-innenanspritzung-2.webp', width: 1200, height: 687 },
+    cardImage: { src: '/images/produkt-innenanspritzung-2.webp', width: 1200, height: 687, ai: 'bearbeitet' },
     images: [
-      { src: '/images/produkt-innenanspritzung-1.webp', alt: 'Farbige Kunststofftuben mit schwarzen Verschlüssen für Innenanspritzung', width: 1024, height: 1536 },
-      { src: '/images/produkt-innenanspritzung-2.webp', alt: 'Blauer und transparenter Kunststoffbecher für Innenanspritzung', width: 1200, height: 687 },
+      { src: '/images/produkt-innenanspritzung-1.webp', alt: 'Farbige Kunststofftuben mit schwarzen Verschlüssen, KI-generierte Abbildung', width: 1024, height: 1536, ai: 'generiert' },
+      { src: '/images/produkt-innenanspritzung-2.webp', alt: 'Blauer und transparenter Kunststoffbecher für Innenanspritzung', width: 1200, height: 687, ai: 'bearbeitet' },
     ],
     pdf: { href: '/downloads/skt-flyer-innenanspritzung.pdf', label: 'Prospekt Innenanspritzung' },
   },
@@ -234,10 +243,10 @@ export const productGroups: ProductGroup[] = [
     ],
     examplesLabel: 'Produkte',
     examples: ['Pipetten', 'Küvetten', 'Verbindungselemente', 'PCR-Gefäße', 'Filtertechnik'],
-    cardImage: { src: '/images/produkt-labor-1.webp', width: 1200, height: 797 },
+    cardImage: { src: '/images/produkt-labor-1.webp', width: 1200, height: 797, ai: 'bearbeitet' },
     images: [
-      { src: '/images/produkt-labor-1.webp', alt: 'Blaue Kunststoffstäbe für Laboranwendungen', width: 1200, height: 797 },
-      { src: '/images/produkt-labor-2.webp', alt: 'Transparente Labor-Kunststoffteile aus Spritzguss', width: 900, height: 675 },
+      { src: '/images/produkt-labor-1.webp', alt: 'Blaue Kunststoffstäbe für Laboranwendungen', width: 1200, height: 797, ai: 'bearbeitet' },
+      { src: '/images/produkt-labor-2.webp', alt: 'Transparente Labor-Kunststoffteile aus Spritzguss', width: 900, height: 675, ai: 'bearbeitet' },
     ],
     pdf: { href: '/downloads/skt-flyer-labor.pdf', label: 'Prospekt Labor' },
   },
@@ -274,10 +283,10 @@ export const productGroups: ProductGroup[] = [
       'Verriegelungsgehäuse',
       'Clip',
     ],
-    cardImage: { src: '/images/produkt-miniaturteile-1.webp', width: 1200, height: 717 },
+    cardImage: { src: '/images/produkt-miniaturteile-1.webp', width: 1200, height: 717, ai: 'bearbeitet' },
     images: [
-      { src: '/images/produkt-miniaturteile-1.webp', alt: 'Miniaturteil aus weißem Kunststoff neben einem Streichholz', width: 1200, height: 717 },
-      { src: '/images/produkt-miniaturteile-2.webp', alt: 'Kleine Kunststoffpräzisionsteile im Größenvergleich mit einem Streichholz', width: 1200, height: 704 },
+      { src: '/images/produkt-miniaturteile-1.webp', alt: 'Miniaturteil aus weißem Kunststoff neben einem Streichholz', width: 1200, height: 717, ai: 'bearbeitet' },
+      { src: '/images/produkt-miniaturteile-2.webp', alt: 'Kleine Kunststoffpräzisionsteile im Größenvergleich mit einem Streichholz', width: 1200, height: 704, ai: 'bearbeitet' },
     ],
     pdf: { href: '/downloads/skt-flyer-miniaturteile.pdf', label: 'Prospekt Miniaturteile' },
   },
@@ -301,21 +310,20 @@ export const productGroups: ProductGroup[] = [
     ],
     examplesLabel: 'Produkte',
     examples: ['Verschlusstechnik', 'Schraubkappen', 'Inlays'],
-    cardImage: { src: '/images/produkt-verpackung-1.webp', width: 1200, height: 814 },
+    cardImage: { src: '/images/produkt-verpackung-1.webp', width: 1200, height: 814, ai: 'bearbeitet' },
     images: [
-      { src: '/images/produkt-verpackung-1.webp', alt: 'Schraubkappen, Verschlüsse und Verpackungsteile aus Kunststoff', width: 1200, height: 814 },
-      { src: '/images/produkt-verpackung-2.webp', alt: 'Runde Kunststoffdeckel und Verpackungskomponenten', width: 1200, height: 412 },
+      { src: '/images/produkt-verpackung-1.webp', alt: 'Schraubkappen, Verschlüsse und Verpackungsteile aus Kunststoff', width: 1200, height: 814, ai: 'bearbeitet' },
+      { src: '/images/produkt-verpackung-2.webp', alt: 'Runde Kunststoffdeckel und Verpackungskomponenten', width: 1200, height: 412, ai: 'bearbeitet' },
     ],
     pdf: { href: '/downloads/skt-flyer-verpackung.pdf', label: 'Prospekt Verpackung' },
   },
 ];
 
-// Art. 50 KI-VO: Produktbilder sind KI-generierte Illustrationen (Kundendatenschutz).
-// Hinweis am Seitenende statt am Bild, siehe produkte.astro und ProductGrid.astro.
+// Art. 50 KI-VO: Hinweis am Seitenende, Badge je Bild (siehe aiBadgeLabel).
 export const aiProductNotice = {
   heading: 'Hinweis zu den Produktabbildungen',
-  text: 'Die auf dieser Seite gezeigten Produktbeispiele sind KI-generierte Abbildungen. Reale Bauteile aus laufenden Kundenprojekten enthalten häufig vertrauliche Konstruktionsdetails – deshalb zeigen wir keine Originalteile, sondern KI-generierte Darstellungen. Sie veranschaulichen die Formen, Materialien und Geometrien, die im Werkzeug- und Spritzguss bei SKT realistisch umsetzbar sind.',
-  homepageHint: 'Die Produktbeispiele oben sind KI-generierte Abbildungen zum Schutz vertraulicher Kundendaten.',
+  text: 'Die Produktabbildungen zeigen Kunststoffteile aus den SKT-Prospekten. Hintergrund, Beleuchtung und bei einzelnen Teilen die Farbe wurden mit KI bearbeitet. Zwei Abbildungen sind vollständig KI-generiert und entsprechend gekennzeichnet.',
+  homepageHint: 'Die Produktabbildungen sind mit KI bearbeitet.',
 };
 
 // Reparatur und Schulung vor Ort: belegt über den Leistungskatalog aus Projekt 1
@@ -327,14 +335,14 @@ export const services = {
     {
       title: 'Reparatur und Ersatzteile',
       text: 'SKT repariert Spritzgusswerkzeuge und fertigt austauschbare Ersatzteile. Senden Sie Ihre Anfrage mit dem Anliegen Ersatzteile oder Reparatur, gern mit Fotos der Form.',
-      image: { src: '/images/reparatur-ki.webp', alt: 'Reparatur eines Spritzgusswerkzeugs bei SKT', width: 1086, height: 1448, position: 'center 15%' },
+      image: { src: '/images/reparatur.webp', alt: 'Reparatur eines Spritzgusswerkzeugs bei SKT', width: 1086, height: 1448, position: 'center 15%' },
       cta: { label: 'Reparatur anfragen', href: '/#anfrage' },
     },
     {
       title: 'Schulung vor Ort',
       text: 'SKT schult Ihr Team im Umgang mit der Form, vor Ort in Ihrer Produktion. Termin und Umfang stimmen Sie direkt mit uns ab.',
       // Quellfoto hat viel leeren Wandraum ueber dem Kopf, Position 100% schneidet fast ausschliesslich oben ab
-      image: { src: '/images/einweisung-ki.webp', alt: 'Einweisung an der Maschine durch SKT', width: 1086, height: 1448, position: 'center 100%' },
+      image: { src: '/images/einweisung.webp', alt: 'Einweisung an der Maschine durch SKT', width: 1086, height: 1448, position: 'center 100%' },
       cta: { label: 'Schulung anfragen', href: '/#anfrage' },
     },
   ],
@@ -477,7 +485,7 @@ export const aboutPage = {
     'Ein bedeutender Schritt in der Unternehmensgeschichte folgte im Jahr 2025: Die Schreck Kunststofftechnik GmbH wurde zu 100 % von den neuen Gesellschaftern Maximilian Grebe und Roman Manz übernommen. Mit der neuen Geschäftsführung wird die langjährige Tradition des Unternehmens fortgeführt und gleichzeitig der Fokus auf Innovation, Qualität und Zukunftsfähigkeit weiter gestärkt.',
     'Heute steht die Schreck Kunststofftechnik GmbH für präzisen Werkzeugbau im Bereich der Kunststoff-, Aluminium- und Zinkdruckgussverarbeitung. Das Leistungsspektrum reicht von der ersten Produktidee über die Entwicklung und Konstruktion bis hin zur Serienreife des Werkzeuges. Neben der Neuanfertigung gehören auch Änderungen, Wartungen und Reparaturen bestehender Werkzeuge zum festen Bestandteil des Leistungsangebots.',
     'Der Kundenstamm umfasst Unternehmen aus verschiedenen Industriezweigen, insbesondere aus den Bereichen Medizintechnik, Kosmetik und Verpackungstechnik. Darüber hinaus realisiert das Unternehmen auch Projekte für zahlreiche weitere Anwendungen der industriellen Fertigung.',
-    'Mit jahrzehntelanger Erfahrung, technischem Know-how und einem hohen Qualitätsanspruch versteht sich die Schreck Kunststofftechnik GmbH als zuverlässiger Partner für anspruchsvolle Werkzeuglösungen – von der ersten Idee bis zur erfolgreichen Serienproduktion.',
+    'Mit jahrzehntelanger Erfahrung, technischem Know-how und einem hohen Qualitätsanspruch versteht sich die Schreck Kunststofftechnik GmbH als zuverlässiger Partner für anspruchsvolle Werkzeuglösungen, von der ersten Idee bis zur erfolgreichen Serienproduktion.',
   ],
   images: {
     aerial: { src: '/images/luftbild-skt.webp', alt: 'Luftaufnahme des SKT-Firmengebäudes', width: 1451, height: 1084 },

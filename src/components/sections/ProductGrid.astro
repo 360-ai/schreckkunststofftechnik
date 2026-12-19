@@ -1,5 +1,5 @@
 ---
-import { productGroups, aiProductNotice } from '@data/site';
+import { productGroups, aiProductNotice, aiBadgeLabel } from '@data/site';
 ---
 
 <section class="section" id="produktgruppen">
@@ -16,7 +16,7 @@ import { productGroups, aiProductNotice } from '@data/site';
           <li class="card product-card reveal">
             <a href={`/produkte/#${group.id}`} class="product-link">
               <span class="product-media">
-                <span class="ai-badge">KI generiert</span>
+                <span class="ai-badge">{aiBadgeLabel[group.cardImage.ai]}</span>
                 <img
                   src={group.cardImage.src}
                   alt=""

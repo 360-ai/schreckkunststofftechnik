@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
-import { productGroups, aiProductNotice, seo } from '@data/site';
+import { productGroups, aiProductNotice, aiBadgeLabel, seo } from '@data/site';
 ---
 
 <BaseLayout
@@ -75,7 +75,7 @@ import { productGroups, aiProductNotice, seo } from '@data/site';
           <div class="product-figures">
             {group.images.map((img) => (
               <figure class="card product-figure reveal">
-                <a href="#ki-bildhinweis" class="ai-badge">KI generiert</a>
+                <a href="#ki-bildhinweis" class="ai-badge">{aiBadgeLabel[img.ai]}</a>
                 <img src={img.src} alt={img.alt} width={img.width} height={img.height} loading="lazy" />
               </figure>
             ))}
