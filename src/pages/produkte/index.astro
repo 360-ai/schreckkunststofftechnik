@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
-import { productGroups, aiProductNotice, aiBadgeLabel, seo } from '@data/site';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import { productGroups, productUrl, aiProductNotice, aiBadgeLabel, seo } from '@data/site';
 ---
 
 <BaseLayout
@@ -10,10 +11,11 @@ import { productGroups, aiProductNotice, aiBadgeLabel, seo } from '@data/site';
 >
   <section class="page-hero">
     <div class="container">
+      <Breadcrumb items={[{ name: 'Produkte', href: '/produkte/' }]} />
       <p class="eyebrow">Produkte</p>
       <h1 class="section-heading">Spritzgusswerkzeuge für sechs Produktgruppen</h1>
       <p class="page-intro">
-        Alle Inhalte stammen aus den SKT-Prospekten. Jede Gruppe hat einen eigenen Prospekt als PDF, den Sie direkt herunterladen können.
+        Alle Inhalte stammen aus den SKT-Prospekten. Jede Gruppe hat einen eigenen Prospekt als PDF, den Sie direkt herunterladen können. Zu Medizin, Mehr-Komponenten-Formen, Labor und Miniaturteilen gibt es eine eigene Seite.
       </p>
       <nav class="anchor-nav" aria-label="Produktgruppen">
         <ul>
@@ -48,27 +50,37 @@ import { productGroups, aiProductNotice, aiBadgeLabel, seo } from '@data/site';
               ))}
             </ul>
 
-            <h3 class="sub-heading">Ansprüche an die Form</h3>
-            <ul class="demand-list">
-              {group.demands.map((demand) => (
-                <li>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                    <path d="m5 13 4 4L19 7" />
-                  </svg>
-                  {demand}
-                </li>
-              ))}
-            </ul>
+            {/* Gruppen mit eigener Unterseite: Ansprüche stehen dort, hier nur der Verweis */}
+            {!group.detail && (
+              <>
+                <h3 class="sub-heading">Ansprüche an die Form</h3>
+                <ul class="demand-list">
+                  {group.demands.map((demand) => (
+                    <li>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                        <path d="m5 13 4 4L19 7" />
+                      </svg>
+                      {demand}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
 
             <div class="product-actions">
-              <a href={group.pdf.href} class="btn btn-primary">
+              {group.detail && (
+                <a href={productUrl(group)} class="btn btn-primary">
+                  Mehr zu {group.cardTitle}
+                </a>
+              )}
+              <a href={group.pdf.href} class:list={['btn', group.detail ? 'btn-outline' : 'btn-primary']}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
                   <path d="M12 4v12m0 0 4-4m-4 4-4-4" />
                   <path d="M4 17v1a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1" />
                 </svg>
                 Prospekt als PDF
               </a>
-              <a href="/#anfrage" class="btn btn-outline">Projekt anfragen</a>
+              {!group.detail && <a href="/#anfrage" class="btn btn-outline">Projekt anfragen</a>}
             </div>
           </div>
 

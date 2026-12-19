@@ -1,0 +1,82 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import { faq, seo, siteUrl } from '@data/site';
+
+const crumbs = [{ name: 'Häufige Fragen', href: '/faq/' }];
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  url: `${siteUrl}/faq/`,
+  mainEntity: faq.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+
+<BaseLayout title={seo.faq.title} description={seo.faq.description} breadcrumbs={crumbs} jsonLd={[faqLd]}>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={crumbs} />
+      <p class="eyebrow">FAQ</p>
+      <h1 class="section-heading">Häufige Fragen zum Formenbau bei SKT</h1>
+      <p class="page-intro">
+        Antworten auf Fragen, die vor einer Anfrage oft auftauchen. Ihre Frage ist nicht dabei? Rufen Sie an oder
+        schreiben Sie uns, die Kontaktdaten finden Sie auf der <a href="/kontakt/">Kontaktseite</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <dl class="faq-list">
+        {
+          faq.map((item) => (
+            <div class="card faq-item">
+              <dt>{item.q}</dt>
+              <dd>
+                <p>{item.a}</p>
+                {item.link && (
+                  <a href={item.link.href} class="faq-link">
+                    {item.link.label}
+                  </a>
+                )}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      <div class="faq-cta">
+        <a href="/#anfrage" class="btn btn-primary">Projekt anfragen</a>
+        <a href="/produkte/" class="btn btn-outline">Zu den Produktgruppen</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    background: var(--surface);
+    border-bottom: 1px solid rgba(38, 142, 166, 0.15);
+    padding-block: 2.75rem 2rem;
+  }
+  .page-intro { color: var(--slate); margin-top: 0.875rem; max-width: 60ch; }
+  .page-intro a { color: var(--petrol-deep); }
+
+  .faq-list { display: grid; gap: 1rem; max-width: 52rem; }
+  .faq-item { padding: 1.25rem 1.5rem; }
+  .faq-item dt { font-weight: 600; font-size: 1.0625rem; color: var(--ink); }
+  .faq-item dd { margin: 0.5rem 0 0; color: var(--slate); }
+  .faq-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--petrol-deep);
+    font-weight: 600;
+  }
+  .faq-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+</style>

@@ -1,0 +1,35 @@
+---
+// Sichtbarer Brotkrumenpfad. Das passende BreadcrumbList-JSON-LD erzeugt BaseLayout
+// aus denselben Einträgen (Prop breadcrumbs).
+interface Props {
+  items: { name: string; href: string }[];
+}
+const { items } = Astro.props;
+---
+
+<nav class="breadcrumb" aria-label="Brotkrumenpfad">
+  <ol>
+    <li><a href="/">Startseite</a></li>
+    {
+      items.map((item, i) => (
+        <li>
+          {i === items.length - 1 ? (
+            <span aria-current="page">{item.name}</span>
+          ) : (
+            <a href={item.href}>{item.name}</a>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+
+<style>
+  .breadcrumb { margin-bottom: 1rem; font-size: 0.875rem; color: var(--slate); }
+  .breadcrumb ol { display: flex; flex-wrap: wrap; gap: 0.25rem 0.5rem; }
+  .breadcrumb li { display: inline-flex; align-items: center; gap: 0.5rem; }
+  .breadcrumb li + li::before { content: '/'; color: var(--border-card); }
+  .breadcrumb a { color: var(--petrol-deep); text-decoration: none; }
+  .breadcrumb a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .breadcrumb [aria-current] { color: var(--slate); }
+</style>

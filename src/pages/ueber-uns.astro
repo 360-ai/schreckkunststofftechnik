@@ -1,6 +1,11 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
-import { aboutPage, trustStrip, certificate, machinePark, machineryShowcase, seo } from '@data/site';
+import { aboutPage, trustStrip, certificate, machinePark, machineryShowcase, dieCasting, company, seo } from '@data/site';
+
+// Mitarbeiterzahl erscheint erst nach Bestätigung durch SKT (company.employeesConfirmed)
+const stats = company.employeesConfirmed
+  ? [...trustStrip, { value: company.employees, label: 'Mitarbeiterinnen und Mitarbeiter' }]
+  : trustStrip;
 ---
 
 <BaseLayout
@@ -20,7 +25,7 @@ import { aboutPage, trustStrip, certificate, machinePark, machineryShowcase, seo
       <div>
         {aboutPage.paragraphs.map((p) => <p class="about-p">{p}</p>)}
         <ul class="stats">
-          {trustStrip.map((item) => (
+          {stats.map((item) => (
             <li>
               <span class="stat-value">{item.value}</span>
               <span class="stat-label">{item.label}</span>
@@ -47,12 +52,28 @@ import { aboutPage, trustStrip, certificate, machinePark, machineryShowcase, seo
             <div class="machinery-media">
               <img src={img.src} alt={img.alt} width={img.width} height={img.height} loading="lazy" />
             </div>
-            <figcaption>{img.caption}</figcaption>
+            <figcaption>
+              {img.caption}
+              {machineryShowcase.modelsConfirmed && img.model && <span class="machine-model">{img.model}</span>}
+            </figcaption>
           </figure>
         ))}
       </div>
     </div>
   </section>
+
+  {
+    /* Aluminium- und Zinkdruckguss erst nach Antworten von SKT (dieCasting.draft) */
+    !dieCasting.draft && (
+      <section class="section" id="druckguss">
+        <div class="container">
+          <p class="eyebrow">{dieCasting.eyebrow}</p>
+          <h2 class="section-heading">{dieCasting.heading}</h2>
+          {dieCasting.paragraphs.map((p) => <p class="about-p diecasting-p">{p}</p>)}
+        </div>
+      </section>
+    )
+  }
 
   <section class="section cert-section" id="zertifikat">
     <div class="container">
@@ -146,6 +167,8 @@ import { aboutPage, trustStrip, certificate, machinePark, machineryShowcase, seo
   @media (min-width: 768px) { .machinery-section { padding-bottom: 2.75rem; } }
   .machinery-grid { display: grid; gap: 1.25rem; margin-top: 2rem; }
   .machinery-card { overflow: hidden; }
+  .machine-model { display: block; font-weight: 400; font-size: 0.875rem; color: var(--slate); }
+  .diecasting-p { max-width: 64ch; margin-top: 1rem; }
   .machinery-media { aspect-ratio: 4 / 3; overflow: hidden; }
   .machinery-media img { width: 100%; height: 100%; display: block; object-fit: cover; }
   .machinery-card figcaption {

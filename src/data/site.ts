@@ -18,8 +18,10 @@ export const company = {
   faxDisplay: '+49 6451 5000-10',
   email: 'info@schreck-kunststofftechnik.com',
   founded: '1984',
-  employees: '14', // [Prüfdatum: Unterlagen 2026, vor Go-Live mit SKT bestätigen, siehe OFFENE-FRAGEN.md]
-  geo: { latitude: 51.017, longitude: 8.832 },
+  employees: '14', // Quelle: Unterlagen 2026. Sichtbar auf Über uns erst nach Bestätigung (docs/FRAGEN-SCHRECK.md)
+  employeesConfirmed: false,
+  // OpenStreetMap Nominatim, Hausnummer 28 (geprüft 19.12.2026). Vorher 51.017/8.832, rund 2 km daneben.
+  geo: { latitude: 51.025, longitude: 8.8072 },
   mapsLink:
     'https://www.google.com/maps/search/?api=1&query=Schreck+Kunststofftechnik+Wolkersdorfer+Str.+28+35099+Burgwald',
   instagram: 'https://www.instagram.com/schreck_kunststofftechnik_gmbh/',
@@ -135,7 +137,20 @@ export interface ProductGroup {
   images: { src: string; alt: string; width: number; height: number; ai: AiImageKind }[];
   pdf: { href: string; label: string };
   note?: string;
+  /** Eigene Unterseite /produkte/<id>/. Fehlt das Feld, gibt es nur den Abschnitt auf /produkte/. */
+  detail?: ProductDetail;
 }
+
+export interface ProductDetail {
+  h1: string;
+  seoTitle: string;
+  seoDescription: string;
+  /** Querverweise auf andere Produktgruppen, jeweils mit belegtem Bezug */
+  related: { id: string; text: string }[];
+}
+
+export const productUrl = (g: { id: string; detail?: ProductDetail }) =>
+  g.detail ? `/produkte/${g.id}/` : `/produkte/#${g.id}`;
 
 export const productGroups: ProductGroup[] = [
   {
@@ -165,6 +180,16 @@ export const productGroups: ProductGroup[] = [
       { src: '/images/produkt-medizin-2.webp', alt: 'Transparente medizinische Kunststoffteile mit Kanüle', width: 1200, height: 900, ai: 'bearbeitet' },
     ],
     pdf: { href: '/downloads/skt-flyer-medizin.pdf', label: 'Prospekt Medizin' },
+    detail: {
+      h1: 'Spritzgussformen für die Medizintechnik',
+      seoTitle: 'Spritzgussformen für die Medizintechnik | Schreck Kunststofftechnik GmbH',
+      seoDescription:
+        'Formen für Einmalspritzen, Adaptionen, Schutzkappen, Verbindungselemente und Kleinstteile. Ausgelegt auf Partikelfreiheit und lange Lebensdauer.',
+      related: [
+        { id: 'labor', text: 'Verbindungselemente und Partikelfreiheit gehören auch in der Labortechnik zu den Anforderungen.' },
+        { id: 'miniaturteile', text: 'Kleinstteile fertigt SKT auch für andere Branchen, vom Verriegelungspin bis zum Zahnrad.' },
+      ],
+    },
   },
   {
     id: 'mehrkomponenten',
@@ -193,6 +218,15 @@ export const productGroups: ProductGroup[] = [
       { src: '/images/produkt-mehrkomponenten-2.webp', alt: 'Blau-weißes Mehrkomponenten-Kunststoffteil im Größenvergleich mit einem Streichholz', width: 1200, height: 800, ai: 'bearbeitet' },
     ],
     pdf: { href: '/downloads/skt-flyer-mehrkomponenten.pdf', label: 'Prospekt Mehr-Komponenten-Formen' },
+    detail: {
+      h1: 'Mehr-Komponenten-Formen für Kunststoffteile',
+      seoTitle: 'Mehr-Komponenten-Formen im Spritzguss | Schreck Kunststofftechnik GmbH',
+      seoDescription:
+        'Spritzgussformen, die zwei oder mehr Kunststoffkomponenten in einem Werkzeug verbinden. Beispiele: Dreiwegehahn, Funkschlüssel und Air-Condition-Einstellrad.',
+      related: [
+        { id: 'miniaturteile', text: 'Auch Kleinstartikel entstehen aus zwei Komponenten, zum Beispiel eine künstliche Pupille und eine Wippe.' },
+      ],
+    },
   },
   {
     id: 'innenanspritzung',
@@ -249,6 +283,15 @@ export const productGroups: ProductGroup[] = [
       { src: '/images/produkt-labor-2.webp', alt: 'Transparente Labor-Kunststoffteile aus Spritzguss', width: 900, height: 675, ai: 'bearbeitet' },
     ],
     pdf: { href: '/downloads/skt-flyer-labor.pdf', label: 'Prospekt Labor' },
+    detail: {
+      h1: 'Spritzgussformen für die Labortechnik',
+      seoTitle: 'Spritzgussformen für die Labortechnik | Schreck Kunststofftechnik GmbH',
+      seoDescription:
+        'Formen für Pipetten, Küvetten, PCR-Gefäße, Verbindungselemente und Filtertechnik. Mit balancierten Fließwegen und Partikelfreiheit, ISO 9001:2015 zertifiziert.',
+      related: [
+        { id: 'medizin', text: 'Partikelfreiheit und Verbindungselemente sind auch in der Medizintechnik gefragt.' },
+      ],
+    },
   },
   {
     id: 'miniaturteile',
@@ -289,6 +332,16 @@ export const productGroups: ProductGroup[] = [
       { src: '/images/produkt-miniaturteile-2.webp', alt: 'Kleine Kunststoffpräzisionsteile im Größenvergleich mit einem Streichholz', width: 1200, height: 704, ai: 'bearbeitet' },
     ],
     pdf: { href: '/downloads/skt-flyer-miniaturteile.pdf', label: 'Prospekt Miniaturteile' },
+    detail: {
+      h1: 'Formen für Miniaturteile und Kleinstartikel',
+      seoTitle: 'Formen für Miniaturteile und Kleinstartikel | Schreck Kunststofftechnik GmbH',
+      seoDescription:
+        'Kleinstartikel-Formen für Lichtwellenleiter-Stecker, Verriegelungspins, Zahnräder und optische Gehäuse, auch mit Metallumspritzung. Reinraumtauglich ausgelegt.',
+      related: [
+        { id: 'mehrkomponenten', text: 'Einige Kleinstartikel bestehen aus zwei Komponenten. Mehr zu Formen für mehrere Komponenten.' },
+        { id: 'medizin', text: 'Kleinstteile gehören auch zu den Produkten für die Medizintechnik.' },
+      ],
+    },
   },
   {
     id: 'verpackung',
@@ -365,11 +418,13 @@ export const machineryShowcase = {
   eyebrow: 'Ausstattung',
   heading: 'Ein Einblick in unseren Maschinenpark',
   intro: 'Vier Stationen auf dem Weg vom Rohteil zur fertigen Form: Fräsen, Drehen, Spritzguss und Senkerodieren.',
+  // Modellnamen in der Bildunterschrift erst nach Bestätigung durch SKT (docs/FRAGEN-SCHRECK.md)
+  modelsConfirmed: false,
   images: [
-    { src: '/images/maschinenpark-fraesen.webp', alt: 'DMG Mori CMX 600 V bei SKT', caption: 'CNC-Fräsen', width: 1086, height: 1448 },
+    { src: '/images/maschinenpark-fraesen.webp', alt: 'DMG Mori CMX 600 V bei SKT', caption: 'CNC-Fräsen', model: 'DMG Mori CMX 600 V', width: 1086, height: 1448 },
     { src: '/images/maschinenpark-drehen.webp', alt: 'Konventionelle Drehmaschine bei SKT', caption: 'Konventionelle Drehmaschine', width: 1086, height: 1448 },
-    { src: '/images/maschinenpark-spritzguss.webp', alt: 'ENGEL Spritzgussmaschine bei SKT', caption: 'Spritzguss', width: 1086, height: 1448 },
-    { src: '/images/maschinenpark-erodieren.webp', alt: 'OPS Ingersoll Gantry Eagle 400 bei SKT', caption: 'Senkerodieren', width: 1086, height: 1448 },
+    { src: '/images/maschinenpark-spritzguss.webp', alt: 'ENGEL Spritzgussmaschine bei SKT', caption: 'Spritzguss', model: 'ENGEL', width: 1086, height: 1448 },
+    { src: '/images/maschinenpark-erodieren.webp', alt: 'OPS Ingersoll Gantry Eagle 400 bei SKT', caption: 'Senkerodieren', model: 'OPS Ingersoll Gantry Eagle 400', width: 1086, height: 1448 },
   ],
 };
 
@@ -494,6 +549,59 @@ export const aboutPage = {
   },
 };
 
+// Aluminium- und Zinkdruckguss: steht im Seitentitel, ist aber noch nicht erklärt.
+// Belegt ist bisher nur der Satz unten. Abschnitt bleibt ausgeblendet, bis SKT die Fragen
+// in docs/FRAGEN-SCHRECK.md beantwortet hat. Dann Absätze ergänzen und draft auf false.
+export const dieCasting = {
+  draft: true,
+  eyebrow: 'Druckguss',
+  heading: 'Werkzeuge für Aluminium- und Zinkdruckguss',
+  paragraphs: [
+    'Neben Spritzgusswerkzeugen für Kunststoff baut SKT Werkzeuge für Aluminium- und Zinkdruckguss, ebenfalls von der Produktidee über die Konstruktion bis zur Serienreife.',
+  ],
+};
+
+// FAQ: nur Antworten, die auf der Website oder in den Prospekten belegt sind.
+export const faq = [
+  {
+    q: 'Wie läuft ein Projekt bei SKT ab?',
+    a: 'In sieben Schritten: Konzeptionierung, Konstruktion, Entwicklung, Abmusterung, Vermessung, Optimierung und Dokumentation. Ihre Form bleibt dabei durchgehend in einer Hand, von der ersten Idee bis zur Serienreife.',
+    link: { href: '/#ablauf', label: 'Ablauf im Detail' },
+  },
+  {
+    q: 'Welche Unterlagen brauchen Sie für eine Anfrage?',
+    a: 'Das Werkzeugkonzept entsteht aus Ihren Zeichnungen, Mustern oder Vorgaben. Hilfreich sind außerdem Angaben zu Stückzahl und Material. Wenn noch nicht alles feststeht, beschreiben Sie Ihr Projekt einfach so genau wie möglich.',
+  },
+  {
+    q: 'Wie schicke ich Zeichnungen oder CAD-Daten?',
+    a: 'Das Anfrageformular öffnet eine vorausgefüllte E-Mail in Ihrem E-Mail-Programm. Dort hängen Sie Zeichnungen, CAD-Daten oder Fotos an und senden die E-Mail ab. Möchten Sie vertrauliche Unterlagen auf einem anderen Weg übermitteln, rufen Sie uns an.',
+    link: { href: '/#anfrage', label: 'Zum Anfrageformular' },
+  },
+  {
+    q: 'Wird die Form vor dem Serienstart getestet?',
+    a: 'Ja. Jede fertige Form wird auf eigenen Spritzgießmaschinen abgemustert. Die Musterteile werden vermessen, die Ergebnisse fließen in die Optimierung zur Serienform ein. Zur Serienfreigabe erhalten Sie die Dokumentation des Werkzeugs.',
+  },
+  {
+    q: 'Repariert SKT auch bestehende Werkzeuge?',
+    a: 'Ja. Neben der Neuanfertigung gehören Änderungen, Wartungen und Reparaturen bestehender Werkzeuge zum Leistungsangebot. SKT fertigt außerdem austauschbare Ersatzteile. Fotos der Form helfen bei der ersten Einschätzung.',
+    link: { href: '/#reparatur-schulung', label: 'Reparatur und Ersatzteile' },
+  },
+  {
+    q: 'Schult SKT unser Team im Umgang mit der Form?',
+    a: 'Ja. SKT schult Ihr Team vor Ort in Ihrer Produktion. Termin und Umfang stimmen Sie direkt mit SKT ab.',
+  },
+  {
+    q: 'Liefert SKT auch montierte Baugruppen?',
+    a: 'Auf Wunsch ja. Der Montageservice umfasst die Montage von Baugruppen aus Ihren Spritzgussteilen sowie Entgraten und Endbearbeitung, sodass Sie einbaufertige Komponenten erhalten.',
+    link: { href: '/#montageservice', label: 'Mehr zum Montageservice' },
+  },
+  {
+    q: 'Ist SKT zertifiziert?',
+    a: 'Ja. Das Qualitätsmanagement ist nach DIN EN ISO 9001:2015 zertifiziert, ausgestellt von der SKZ-Cert GmbH und gültig bis 27.06.2027. Das Zertifikat können Sie als PDF herunterladen.',
+    link: { href: '/downloads/iso-9001-zertifikat-2024-2027.pdf', label: 'Zertifikat als PDF' },
+  },
+];
+
 export const seo = {
   home: {
     title: 'Werkzeugbau für Kunststoff, Aluminium und Zinkdruckguss | Schreck Kunststofftechnik GmbH',
@@ -503,7 +611,7 @@ export const seo = {
   produkte: {
     title: 'Produkte: Spritzgusswerkzeuge und Formenbau | Schreck Kunststofftechnik GmbH',
     description:
-      'Mehr-Komponenten-Formen, Innenanspritzung, Labor, Medizin, Miniaturteile und Verpackung: sechs Produktgruppen mit Prospekten als PDF.',
+      'Medizin, Mehr-Komponenten-Formen, Innenanspritzung, Labor, Miniaturteile und Verpackung: sechs Produktgruppen im Formenbau, mit Prospekten als PDF.',
   },
   ueberUns: {
     title: 'Über uns: Werkzeugbau seit 1984 | Schreck Kunststofftechnik GmbH',
@@ -523,7 +631,12 @@ export const seo = {
   kontakt: {
     title: 'Kontakt und Anfahrt | Schreck Kunststofftechnik GmbH',
     description:
-      'Schreck Kunststofftechnik GmbH, Wolkersdorfer Straße 28, 35099 Burgwald-Bottendorf. Telefon +49 6451 5000-0. Das Anfrageformular öffnet eine vorausgefüllte E-Mail, Zeichnungen hängen Sie dort an.',
+      'Schreck Kunststofftechnik GmbH, Wolkersdorfer Straße 28, 35099 Burgwald-Bottendorf. Telefon +49 6451 5000-0. Anfrage per E-Mail, Zeichnungen als Anhang.',
+  },
+  faq: {
+    title: 'Häufige Fragen zum Formenbau | Schreck Kunststofftechnik GmbH',
+    description:
+      'Antworten zu Ablauf, Unterlagen, Abmusterung, Reparatur, Schulung und Montageservice bei der Schreck Kunststofftechnik GmbH in Burgwald-Bottendorf.',
   },
   impressum: {
     title: 'Impressum | Schreck Kunststofftechnik GmbH',

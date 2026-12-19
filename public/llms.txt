@@ -7,14 +7,15 @@
 - Leistungsspektrum: Konzeptionierung, Konstruktion, Entwicklung, Abmusterung, Vermessung, Optimierung, Dokumentation
 - Branchen: Medizin, Labor, Kosmetik, Verpackung, Filtertechnik, Automobil, Elektronik
 - Abmusterung auf eigenen Spritzgießmaschinen
+- Weitere Leistungen: Reparatur und Wartung bestehender Werkzeuge, Ersatzteile, Schulung vor Ort, Montageservice
 
 ## Produktgruppen
 
-- Mehr-Komponenten-Formen (Dreiwegehahn, Funkschlüssel, Air-Condition-Einstellrad): https://www.schreck-kunststofftechnik.de/produkte/#mehrkomponenten
+- Medizin (Einmalspritzen, Adaption, Schutzkappen, Verbindungselemente, Kleinstteile): https://www.schreck-kunststofftechnik.de/produkte/medizin/
+- Mehr-Komponenten-Formen (Dreiwegehahn, Funkschlüssel, Air-Condition-Einstellrad): https://www.schreck-kunststofftechnik.de/produkte/mehrkomponenten/
+- Labor (Pipetten, Küvetten, Verbindungselemente, PCR-Gefäße, Filtertechnik): https://www.schreck-kunststofftechnik.de/produkte/labor/
+- Miniaturteile / Kleinstartikel-Formen (Lichtwellenleiter-Stecker, Verriegelungspins, Zahnräder, Metallumspritzung): https://www.schreck-kunststofftechnik.de/produkte/miniaturteile/
 - Innenanspritzung (Produkte ohne sichtbare Anspritzpunkte, Verschlusstechnik): https://www.schreck-kunststofftechnik.de/produkte/#innenanspritzung
-- Labor (Pipetten, Küvetten, PCR-Gefäße, Filtertechnik): https://www.schreck-kunststofftechnik.de/produkte/#labor
-- Medizin (Einmalspritzen, Schutzkappen, Verbindungselemente, Kleinstteile): https://www.schreck-kunststofftechnik.de/produkte/#medizin
-- Miniaturteile / Kleinstartikel-Formen (Lichtwellenleiter-Stecker, Zahnräder, Metallumspritzung): https://www.schreck-kunststofftechnik.de/produkte/#miniaturteile
 - Verpackung (Verschlusstechnik, Schraubkappen, Inlays): https://www.schreck-kunststofftechnik.de/produkte/#verpackung
 
 ## Kontakt
@@ -26,7 +27,8 @@
 
 ## Seiten
 
-- Produkte: https://www.schreck-kunststofftechnik.de/produkte/
+- Produkte (Übersicht aller sechs Gruppen): https://www.schreck-kunststofftechnik.de/produkte/
+- Häufige Fragen (Ablauf, Unterlagen, Abmusterung, Reparatur, Schulung, Montage): https://www.schreck-kunststofftechnik.de/faq/
 - Über uns: https://www.schreck-kunststofftechnik.de/ueber-uns/
 - Downloads (6 Prospekte, ISO-Zertifikat als PDF): https://www.schreck-kunststofftechnik.de/downloads/
 - Karriere: https://www.schreck-kunststofftechnik.de/karriere/

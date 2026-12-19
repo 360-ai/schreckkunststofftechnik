@@ -1,5 +1,5 @@
 ---
-import { productGroups, aiProductNotice, aiBadgeLabel } from '@data/site';
+import { productGroups, productUrl, aiProductNotice, aiBadgeLabel } from '@data/site';
 ---
 
 <section class="section" id="produktgruppen">
@@ -14,7 +14,7 @@ import { productGroups, aiProductNotice, aiBadgeLabel } from '@data/site';
       {
         productGroups.map((group) => (
           <li class="card product-card reveal">
-            <a href={`/produkte/#${group.id}`} class="product-link">
+            <a href={productUrl(group)} class="product-link">
               <span class="product-media">
                 <span class="ai-badge">{aiBadgeLabel[group.cardImage.ai]}</span>
                 <img

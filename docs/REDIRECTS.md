@@ -10,12 +10,12 @@ URL-Inventur per Live-Crawl von www.schreck-kunststofftechnik.de am 2026-07-14 (
 | `/?page_id=85` | Zertifizierung | `/ueber-uns/#zertifikat` |
 | `/?page_id=89` | Termine | `/ueber-uns/` |
 | `/?page_id=249` | Produkte | `/produkte/` |
-| `/?page_id=101` | Labor | `/produkte/#labor` |
+| `/?page_id=101` | Labor | `/produkte/labor/` |
 | `/?page_id=97` | Verpackung | `/produkte/#verpackung` |
 | `/?page_id=99` | Innenanspritzung | `/produkte/#innenanspritzung` |
-| `/?page_id=103` | Medizin | `/produkte/#medizin` |
-| `/?page_id=105` | Mehrkomponenten Werkzeuge | `/produkte/#mehrkomponenten` |
-| `/?page_id=107` | Kleinstartikelformen | `/produkte/#miniaturteile` |
+| `/?page_id=103` | Medizin | `/produkte/medizin/` |
+| `/?page_id=105` | Mehrkomponenten Werkzeuge | `/produkte/mehrkomponenten/` |
+| `/?page_id=107` | Kleinstartikelformen | `/produkte/miniaturteile/` |
 | `/?page_id=489` | Stellenanzeigen | `/karriere/` |
 | `/?page_id=15` | Download | `/downloads/` |
 | `/?page_id=18` | Kontakt | `/kontakt/` |

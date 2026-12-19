@@ -3,7 +3,7 @@ import '../styles/global.css';
 import Header from '@components/Header.astro';
 import Footer from '@components/Footer.astro';
 import StickyMobileBar from '@components/StickyMobileBar.astro';
-import { company, siteUrl, certificate } from '@data/site';
+import { company, siteUrl, certificate, productGroups, productUrl } from '@data/site';
 
 interface Breadcrumb {
   name: string;
@@ -47,6 +47,19 @@ const organization = {
     '@type': 'GeoCoordinates',
     latitude: company.geo.latitude,
     longitude: company.geo.longitude,
+  },
+  sameAs: [company.instagram],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Formenbau: Spritzgusswerkzeuge nach Produktgruppen',
+    itemListElement: productGroups.map((g) => ({
+      '@type': 'Offer',
+      itemOffered: {
+        '@type': 'Service',
+        name: g.title,
+        url: new URL(productUrl(g), siteUrl).href,
+      },
+    })),
   },
   hasCredential: {
     '@type': 'EducationalOccupationalCredential',
