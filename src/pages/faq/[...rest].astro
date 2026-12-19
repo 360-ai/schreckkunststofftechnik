@@ -1,7 +1,13 @@
 ---
+// Rest-Parameter nur, damit die Seite per faqLive abschaltbar ist (leere getStaticPaths).
+// Freigeschaltet entsteht genau eine Seite: /faq/
+export function getStaticPaths() {
+  return faqLive ? [{ params: { rest: undefined } }] : [];
+}
+
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumb from '@components/Breadcrumb.astro';
-import { faq, seo, siteUrl } from '@data/site';
+import { faq, faqLive, seo, siteUrl } from '@data/site';
 
 const crumbs = [{ name: 'Häufige Fragen', href: '/faq/' }];
 

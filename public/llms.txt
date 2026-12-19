@@ -11,10 +11,10 @@
 
 ## Produktgruppen
 
-- Medizin (Einmalspritzen, Adaption, Schutzkappen, Verbindungselemente, Kleinstteile): https://www.schreck-kunststofftechnik.de/produkte/medizin/
-- Mehr-Komponenten-Formen (Dreiwegehahn, Funkschlüssel, Air-Condition-Einstellrad): https://www.schreck-kunststofftechnik.de/produkte/mehrkomponenten/
-- Labor (Pipetten, Küvetten, Verbindungselemente, PCR-Gefäße, Filtertechnik): https://www.schreck-kunststofftechnik.de/produkte/labor/
-- Miniaturteile / Kleinstartikel-Formen (Lichtwellenleiter-Stecker, Verriegelungspins, Zahnräder, Metallumspritzung): https://www.schreck-kunststofftechnik.de/produkte/miniaturteile/
+- Medizin (Einmalspritzen, Adaption, Schutzkappen, Verbindungselemente, Kleinstteile): https://www.schreck-kunststofftechnik.de/produkte/#medizin
+- Mehr-Komponenten-Formen (Dreiwegehahn, Funkschlüssel, Air-Condition-Einstellrad): https://www.schreck-kunststofftechnik.de/produkte/#mehrkomponenten
+- Labor (Pipetten, Küvetten, Verbindungselemente, PCR-Gefäße, Filtertechnik): https://www.schreck-kunststofftechnik.de/produkte/#labor
+- Miniaturteile / Kleinstartikel-Formen (Lichtwellenleiter-Stecker, Verriegelungspins, Zahnräder, Metallumspritzung): https://www.schreck-kunststofftechnik.de/produkte/#miniaturteile
 - Innenanspritzung (Produkte ohne sichtbare Anspritzpunkte, Verschlusstechnik): https://www.schreck-kunststofftechnik.de/produkte/#innenanspritzung
 - Verpackung (Verschlusstechnik, Schraubkappen, Inlays): https://www.schreck-kunststofftechnik.de/produkte/#verpackung
 
@@ -27,8 +27,7 @@
 
 ## Seiten
 
-- Produkte (Übersicht aller sechs Gruppen): https://www.schreck-kunststofftechnik.de/produkte/
-- Häufige Fragen (Ablauf, Unterlagen, Abmusterung, Reparatur, Schulung, Montage): https://www.schreck-kunststofftechnik.de/faq/
+- Produkte (alle sechs Gruppen): https://www.schreck-kunststofftechnik.de/produkte/
 - Über uns: https://www.schreck-kunststofftechnik.de/ueber-uns/
 - Downloads (6 Prospekte, ISO-Zertifikat als PDF): https://www.schreck-kunststofftechnik.de/downloads/
 - Karriere: https://www.schreck-kunststofftechnik.de/karriere/

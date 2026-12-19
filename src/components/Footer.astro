@@ -1,5 +1,5 @@
 ---
-import { nav, company, certificate } from '@data/site';
+import { nav, company, certificate, faqLive } from '@data/site';
 const year = new Date().getFullYear();
 ---
 
@@ -40,7 +40,7 @@ const year = new Date().getFullYear();
             <a href={item.href}>{item.label}</a>
           </li>
         ))}
-        <li><a href="/faq/">Häufige Fragen</a></li>
+        {faqLive && <li><a href="/faq/">Häufige Fragen</a></li>}
         <li><a href="/#anfrage">Projekt anfragen</a></li>
       </ul>
     </nav>

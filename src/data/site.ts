@@ -149,8 +149,17 @@ export interface ProductDetail {
   related: { id: string; text: string }[];
 }
 
+// Freischalter (Entscheidung Denis 19.12.2026): Produktunterseiten und FAQ bleiben
+// ausgeblendet, bis SKT Inhalte geliefert bzw. die FAQ-Antworten freigegeben hat
+// (docs/FRAGEN-SCHRECK.md). Solange false: keine Seiten, keine Links, nicht in der Sitemap.
+// Beim Freischalten auch functions/index.ts (page_id 101/103/105/107) und public/llms.txt anpassen.
+export const productPagesLive = false;
+export const faqLive = false;
+
+export const hasProductPage = (g: { detail?: ProductDetail }) => productPagesLive && !!g.detail;
+
 export const productUrl = (g: { id: string; detail?: ProductDetail }) =>
-  g.detail ? `/produkte/${g.id}/` : `/produkte/#${g.id}`;
+  hasProductPage(g) ? `/produkte/${g.id}/` : `/produkte/#${g.id}`;
 
 export const productGroups: ProductGroup[] = [
   {

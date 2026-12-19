@@ -7,6 +7,8 @@ import Process from '@components/sections/Process.astro';
 import {
   productGroups,
   productUrl,
+  hasProductPage,
+  faqLive,
   aiProductNotice,
   aiBadgeLabel,
   siteUrl,
@@ -16,7 +18,7 @@ import {
 
 export function getStaticPaths() {
   return productGroups
-    .filter((g) => g.detail)
+    .filter((g) => hasProductPage(g))
     .map((group) => ({ params: { slug: group.id }, props: { group } }));
 }
 
@@ -116,7 +118,7 @@ const serviceLd = {
         <ul class="link-list">
           <li><a href="/#reparatur-schulung">Reparatur und Schulung</a></li>
           <li><a href="/#montageservice">Montageservice</a></li>
-          <li><a href="/faq/">Häufige Fragen</a></li>
+          {faqLive && <li><a href="/faq/">Häufige Fragen</a></li>}
         </ul>
       </div>
 

@@ -25,7 +25,10 @@ Steht im Seitentitel, wird aber nirgends erklärt. Ein Abschnitt für „Über u
 9. Wo wird ein Druckgusswerkzeug abgemustert, bei euch oder beim Kunden?
 10. Falls ihr Druckguss gar nicht mehr anbietet: Sollen wir ihn aus dem Seitentitel nehmen?
 
-## 3. Technische Eckdaten (für die Produktseiten)
+## 3. Technische Eckdaten (für eigene Seiten je Produktgruppe)
+
+Geplant sind eigene Seiten für Medizin, Mehr-Komponenten-Formen, Labor und Miniaturteile.
+Die gehen erst online, wenn eure Antworten hier echten Inhalt liefern.
 
 11. Welche Kunststoffe laufen typischerweise in euren Formen (z. B. PP, PE, PC, PA)?
 12. Wie klein ist euer kleinstes Teil, wie groß das größte (grob in mm oder Gramm)?
@@ -44,7 +47,44 @@ Für diese zwei Gruppen reicht das Material noch nicht für eine eigene Seite.
 
 ## 5. Für die häufigen Fragen auf der Website
 
-20. Repariert ihr auch **Werkzeuge anderer Hersteller**?
+20. Repariert ihr auch **Werkzeuge anderer Hersteller**? (Dann ergänzen wir das in der FAQ.)
 21. Wie lange dauert es ungefähr bis zum Angebot, und wie lange bis zur fertigen Form?
 22. Liefert ihr auch **Spritzgussteile in Serie**, oder die Form mit Abmusterung? (Im Formular gibt es die Auswahl „Spritzgussteile“.)
 23. Schulung vor Ort: Auch außerhalb Deutschlands?
+
+## 6. Häufige Fragen: Antworten zur Freigabe
+
+Diese Antworten sind aus euren Website- und Prospekttexten zusammengestellt, aber noch nicht online.
+Bitte je Antwort kurz „passt“ oder korrigieren. Die FAQ-Seite geht erst nach eurem Okay live.
+
+24. **Wie läuft ein Projekt bei SKT ab?**
+   In sieben Schritten: Konzeptionierung, Konstruktion, Entwicklung, Abmusterung, Vermessung, Optimierung und Dokumentation. Ihre Form bleibt dabei durchgehend in einer Hand, von der ersten Idee bis zur Serienreife.
+   ☐ passt  ☐ ändern: ________
+
+25. **Welche Unterlagen brauchen Sie für eine Anfrage?**
+   Das Werkzeugkonzept entsteht aus Ihren Zeichnungen, Mustern oder Vorgaben. Hilfreich sind außerdem Angaben zu Stückzahl und Material. Wenn noch nicht alles feststeht, beschreiben Sie Ihr Projekt einfach so genau wie möglich.
+   ☐ passt  ☐ ändern: ________
+
+26. **Wie schicke ich Zeichnungen oder CAD-Daten?**
+   Das Anfrageformular öffnet eine vorausgefüllte E-Mail in Ihrem E-Mail-Programm. Dort hängen Sie Zeichnungen, CAD-Daten oder Fotos an und senden die E-Mail ab. Möchten Sie vertrauliche Unterlagen auf einem anderen Weg übermitteln, rufen Sie uns an.
+   ☐ passt  ☐ ändern: ________
+
+27. **Wird die Form vor dem Serienstart getestet?**
+   Ja. Jede fertige Form wird auf eigenen Spritzgießmaschinen abgemustert. Die Musterteile werden vermessen, die Ergebnisse fließen in die Optimierung zur Serienform ein. Zur Serienfreigabe erhalten Sie die Dokumentation des Werkzeugs.
+   ☐ passt  ☐ ändern: ________
+
+28. **Repariert SKT auch bestehende Werkzeuge?**
+   Ja. Neben der Neuanfertigung gehören Änderungen, Wartungen und Reparaturen bestehender Werkzeuge zum Leistungsangebot. SKT fertigt außerdem austauschbare Ersatzteile. Fotos der Form helfen bei der ersten Einschätzung.
+   ☐ passt  ☐ ändern: ________
+
+29. **Schult SKT unser Team im Umgang mit der Form?**
+   Ja. SKT schult Ihr Team vor Ort in Ihrer Produktion. Termin und Umfang stimmen Sie direkt mit SKT ab.
+   ☐ passt  ☐ ändern: ________
+
+30. **Liefert SKT auch montierte Baugruppen?**
+   Auf Wunsch ja. Der Montageservice umfasst die Montage von Baugruppen aus Ihren Spritzgussteilen sowie Entgraten und Endbearbeitung, sodass Sie einbaufertige Komponenten erhalten.
+   ☐ passt  ☐ ändern: ________
+
+31. **Ist SKT zertifiziert?**
+   Ja. Das Qualitätsmanagement ist nach DIN EN ISO 9001:2015 zertifiziert, ausgestellt von der SKZ-Cert GmbH und gültig bis 27.06.2027. Das Zertifikat können Sie als PDF herunterladen.
+   ☐ passt  ☐ ändern: ________
