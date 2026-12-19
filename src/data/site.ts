@@ -153,7 +153,7 @@ export const productGroups: ProductGroup[] = [
     cardImage: { src: '/images/produkt-medizin-2.webp', width: 1200, height: 900 },
     images: [
       { src: '/images/produkt-medizin-1.webp', alt: 'Transparente medizinische Kunststoffspitzen mit rotem Musterteil', width: 1086, height: 1448 },
-      { src: '/images/produkt-medizin-2.webp', alt: 'Transparente medizinische Kunststoffteile mit Kanuele', width: 1200, height: 900 },
+      { src: '/images/produkt-medizin-2.webp', alt: 'Transparente medizinische Kunststoffteile mit Kanüle', width: 1200, height: 900 },
     ],
     pdf: { href: '/downloads/skt-flyer-medizin.pdf', label: 'Prospekt Medizin' },
   },
@@ -180,8 +180,8 @@ export const productGroups: ProductGroup[] = [
     examples: ['Dreiwegehahn', 'Funkschlüssel', 'Air-Condition-Einstellrad'],
     cardImage: { src: '/images/produkt-mehrkomponenten-1.webp', width: 1200, height: 800 },
     images: [
-      { src: '/images/produkt-mehrkomponenten-1.webp', alt: 'Weisses Mehrkomponenten-Kunststoffteil mit blauem Einsatz', width: 1200, height: 800 },
-      { src: '/images/produkt-mehrkomponenten-2.webp', alt: 'Blau-weisses Mehrkomponenten-Kunststoffteil im Groessenvergleich mit einem Streichholz', width: 1200, height: 800 },
+      { src: '/images/produkt-mehrkomponenten-1.webp', alt: 'Weißes Mehrkomponenten-Kunststoffteil mit blauem Einsatz', width: 1200, height: 800 },
+      { src: '/images/produkt-mehrkomponenten-2.webp', alt: 'Blau-weißes Mehrkomponenten-Kunststoffteil im Größenvergleich mit einem Streichholz', width: 1200, height: 800 },
     ],
     pdf: { href: '/downloads/skt-flyer-mehrkomponenten.pdf', label: 'Prospekt Mehr-Komponenten-Formen' },
   },
@@ -207,8 +207,8 @@ export const productGroups: ProductGroup[] = [
     examples: ['Verschlusstechnik'],
     cardImage: { src: '/images/produkt-innenanspritzung-2.webp', width: 1200, height: 687 },
     images: [
-      { src: '/images/produkt-innenanspritzung-1.webp', alt: 'Farbige Kunststofftuben mit schwarzen Verschluessen fuer Innenanspritzung', width: 1024, height: 1536 },
-      { src: '/images/produkt-innenanspritzung-2.webp', alt: 'Blauer und transparenter Kunststoffbecher fuer Innenanspritzung', width: 1200, height: 687 },
+      { src: '/images/produkt-innenanspritzung-1.webp', alt: 'Farbige Kunststofftuben mit schwarzen Verschlüssen für Innenanspritzung', width: 1024, height: 1536 },
+      { src: '/images/produkt-innenanspritzung-2.webp', alt: 'Blauer und transparenter Kunststoffbecher für Innenanspritzung', width: 1200, height: 687 },
     ],
     pdf: { href: '/downloads/skt-flyer-innenanspritzung.pdf', label: 'Prospekt Innenanspritzung' },
   },
@@ -236,7 +236,7 @@ export const productGroups: ProductGroup[] = [
     examples: ['Pipetten', 'Küvetten', 'Verbindungselemente', 'PCR-Gefäße', 'Filtertechnik'],
     cardImage: { src: '/images/produkt-labor-1.webp', width: 1200, height: 797 },
     images: [
-      { src: '/images/produkt-labor-1.webp', alt: 'Blaue Kunststoffstaebe fuer Laboranwendungen', width: 1200, height: 797 },
+      { src: '/images/produkt-labor-1.webp', alt: 'Blaue Kunststoffstäbe für Laboranwendungen', width: 1200, height: 797 },
       { src: '/images/produkt-labor-2.webp', alt: 'Transparente Labor-Kunststoffteile aus Spritzguss', width: 900, height: 675 },
     ],
     pdf: { href: '/downloads/skt-flyer-labor.pdf', label: 'Prospekt Labor' },
@@ -276,8 +276,8 @@ export const productGroups: ProductGroup[] = [
     ],
     cardImage: { src: '/images/produkt-miniaturteile-1.webp', width: 1200, height: 717 },
     images: [
-      { src: '/images/produkt-miniaturteile-1.webp', alt: 'Miniaturteil aus weissem Kunststoff neben einem Streichholz', width: 1200, height: 717 },
-      { src: '/images/produkt-miniaturteile-2.webp', alt: 'Kleine Kunststoffpraezisionsteile im Groessenvergleich mit einem Streichholz', width: 1200, height: 704 },
+      { src: '/images/produkt-miniaturteile-1.webp', alt: 'Miniaturteil aus weißem Kunststoff neben einem Streichholz', width: 1200, height: 717 },
+      { src: '/images/produkt-miniaturteile-2.webp', alt: 'Kleine Kunststoffpräzisionsteile im Größenvergleich mit einem Streichholz', width: 1200, height: 704 },
     ],
     pdf: { href: '/downloads/skt-flyer-miniaturteile.pdf', label: 'Prospekt Miniaturteile' },
   },
@@ -303,7 +303,7 @@ export const productGroups: ProductGroup[] = [
     examples: ['Verschlusstechnik', 'Schraubkappen', 'Inlays'],
     cardImage: { src: '/images/produkt-verpackung-1.webp', width: 1200, height: 814 },
     images: [
-      { src: '/images/produkt-verpackung-1.webp', alt: 'Schraubkappen, Verschluesse und Verpackungsteile aus Kunststoff', width: 1200, height: 814 },
+      { src: '/images/produkt-verpackung-1.webp', alt: 'Schraubkappen, Verschlüsse und Verpackungsteile aus Kunststoff', width: 1200, height: 814 },
       { src: '/images/produkt-verpackung-2.webp', alt: 'Runde Kunststoffdeckel und Verpackungskomponenten', width: 1200, height: 412 },
     ],
     pdf: { href: '/downloads/skt-flyer-verpackung.pdf', label: 'Prospekt Verpackung' },
@@ -490,7 +490,7 @@ export const seo = {
   home: {
     title: 'Werkzeugbau für Kunststoff, Aluminium und Zinkdruckguss | Schreck Kunststofftechnik GmbH',
     description:
-      'Präziser Werkzeugbau von der Produktidee bis zur Serienreife. Seit 1984 in Burgwald-Bottendorf, ISO 9001:2015 zertifiziert. Projektanfrage mit CAD-Upload.',
+      'Präziser Werkzeugbau von der Produktidee bis zur Serienreife. Seit 1984 in Burgwald-Bottendorf, ISO 9001:2015 zertifiziert. Projektanfrage per E-Mail, Zeichnungen als Anhang.',
   },
   produkte: {
     title: 'Produkte: Spritzgusswerkzeuge und Formenbau | Schreck Kunststofftechnik GmbH',
@@ -515,7 +515,7 @@ export const seo = {
   kontakt: {
     title: 'Kontakt und Anfahrt | Schreck Kunststofftechnik GmbH',
     description:
-      'Schreck Kunststofftechnik GmbH, Wolkersdorfer Straße 28, 35099 Burgwald-Bottendorf. Telefon +49 6451 5000-0, Projektanfrage mit Datei-Upload.',
+      'Schreck Kunststofftechnik GmbH, Wolkersdorfer Straße 28, 35099 Burgwald-Bottendorf. Telefon +49 6451 5000-0. Das Anfrageformular öffnet eine vorausgefüllte E-Mail, Zeichnungen hängen Sie dort an.',
   },
   impressum: {
     title: 'Impressum | Schreck Kunststofftechnik GmbH',

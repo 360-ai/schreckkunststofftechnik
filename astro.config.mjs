@@ -11,7 +11,8 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/danke/'),
+      // noindex-Seiten gehören nicht in die Sitemap
+      filter: (page) => !page.includes('/danke/') && !page.includes('/datenschutz/'),
     }),
   ],
   vite: {

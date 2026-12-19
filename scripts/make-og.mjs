@@ -3,7 +3,7 @@
 import sharp from 'sharp';
 import path from 'node:path';
 
-const OUT = path.resolve(import.meta.dirname, '../public/images/og-schreck-fable.png');
+const OUT = path.resolve(import.meta.dirname, '../public/images/og-schreck-kunststofftechnik.png');
 
 const svg = `<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
   <rect width="1200" height="630" fill="#101A26"/>
